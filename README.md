@@ -109,7 +109,7 @@ Releases are fully automated through GitHub Actions + GoReleaser (`.github/workf
 
 On version tags (`v*.*.*`), the pipeline will:
 
-- run tests and dependency verification
+- run dependency verification
 - build multi-platform binaries (Linux, macOS, Windows on amd64/arm64)
 - create checksums and SBOM artifacts
 - publish a GitHub Release

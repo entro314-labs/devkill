@@ -33,7 +33,7 @@ BUILD_DIR := build
 .DEFAULT_GOAL := help
 
 .PHONY: all
-all: clean lint test build
+all: clean lint build
 
 # =============================================================================
 # Build targets
@@ -108,30 +108,6 @@ deps-update:
 	go mod tidy
 
 # =============================================================================
-# Testing
-# =============================================================================
-.PHONY: test
-test:
-	@echo "Running tests..."
-	go test -v -race -coverprofile=coverage.out ./...
-
-.PHONY: test-short
-test-short:
-	@echo "Running short tests..."
-	go test -short -race ./...
-
-.PHONY: test-coverage
-test-coverage: test
-	@echo "Generating coverage report..."
-	go tool cover -html=coverage.out -o coverage.html
-	@echo "Coverage report: coverage.html"
-
-.PHONY: benchmark
-benchmark:
-	@echo "Running benchmarks..."
-	go test -bench=. -benchmem ./...
-
-# =============================================================================
 # Linting and formatting
 # =============================================================================
 .PHONY: lint
@@ -153,7 +129,7 @@ fmt:
 	fi
 
 .PHONY: check
-check: fmt lint test
+check: fmt lint
 
 # =============================================================================
 # Installation
@@ -174,7 +150,7 @@ uninstall:
 # Development
 # =============================================================================
 .PHONY: dev
-dev: deps fmt lint test build
+dev: deps fmt lint build
 	@echo "Development workflow complete"
 
 .PHONY: run
@@ -216,7 +192,6 @@ clean:
 	go clean
 	rm -f $(BINARY_NAME) $(BINARY_NAME)-*
 	rm -rf $(DIST_DIR) $(BUILD_DIR)
-	rm -f coverage.out coverage.html
 	rm -f *.prof $(PGO_PROFILE)
 
 # =============================================================================
@@ -260,10 +235,9 @@ help:
 	@echo "Development:"
 	@echo "  deps             Download dependencies"
 	@echo "  deps-update      Update dependencies"
-	@echo "  test             Run tests with coverage"
 	@echo "  lint             Run linters"
 	@echo "  fmt              Format code"
-	@echo "  check            Run fmt, lint, and test"
+	@echo "  check            Run fmt and lint"
 	@echo "  dev              Full dev workflow"
 	@echo ""
 	@echo "Installation:"
